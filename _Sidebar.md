@@ -5,3 +5,4 @@
 * [Extending Haxe classes in Hscript](Extending-Haxe-classes-in-Hscript)
 * [Exposing abstracts in Hscript](Exposing-abstracts-in-Hscript)
 * [Loading scripts](Loading-scripts)
+* [Settings](Settings)
