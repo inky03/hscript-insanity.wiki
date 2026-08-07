@@ -1,0 +1,6 @@
+## HscriptInsanity
+* [Home](Home)
+
+### Working with source code
+* [Extending Haxe classes in Hscript](Extending-Haxe-classes-in-Hscript)
+* [Exposing abstracts in Hscript](Exposing-abstracts-in-Hscript)
