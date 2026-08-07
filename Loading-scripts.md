@@ -7,8 +7,8 @@ This refers to the standard Hscript syntax scripts, and is pretty straightforwar
 
 ### [`Script`](../blob/main/insanity/Script.hx)
 
-This is a small wrapper for the Hscript interpreter and parser, and allows you to easily execute a script file from a string!<br>
-This example will execute script code from a file...
+This is a tiny wrapper for the Hscript interpreter and parser, and allows you to easily execute script code from a string!<br>
+The following example will execute script code from a file...
 
 ```haxe
 var path:String = 'test/scripts/TestScript.hxs';
@@ -24,23 +24,23 @@ To call a method defined in a `Script`, use `[Script].call('functionName', [argu
 ## Loading a source-like structure
 
 This refers to scripted modules!<br>
-Unlike script files, the implementation to run through the folder structure mostly depends on the user (you, perhaps), however you are equipped with a few classes to handle the heavier work of parsing and executing this structure.
+Unlike script files, the implementation to run through the folder structure mostly depends on the user (you, perhaps), however you are equipped with a few classes to handle the heavier work of parsing and initializing this structure.
 
 ### [`Environment`](../blob/main/insanity/Environment.hx)
 
-This is the "environment" all of our Creatures will inhabit, and is pretty much the base to our structure.<br>
-This class basically allows all modules and scripts to know each other and thus be able to be used and imported.
+This is the environment all of our Creatures will inhabit, and is the base of our module structure.<br>
+This "container" basically allows all modules and scripts to know each other and be used within it!
 
 ```haxe
 var env:Environment = new Environment([module1, module2, ...]);
 ```
 
-The first, and only argument of an `Environment` expects an array of `Module`s, thus, you can create your Modules first, then create the Environment.<br> Although this is the recommended (and more performant) way of creating an Environment, this argument can be omitted and `[Environment].addModule` can be used to manually add modules instead.
+The first (and only) argument of an `Environment` expects an array of `Module`s, so you can create your Modules before the Environment - although that is the recommended (and more performant) way of creating an Environment, this argument can be omitted and `[Environment].addModule(module)` can be used to manually add modules instead.
 
 ### [`Module`](../blob/main/insanity/Module.hx)
 
-This is similar to a `Script`, but is used to parse and execute module code instead.<br>
-This example will parse module code from a file...
+This class is similar to a `Script`, but is used to load module code instead.<br>
+The following example will parse module code from a file...
 
 ```haxe
 var path:String = 'test/source/TestModule.hxs';
@@ -51,28 +51,28 @@ The second argument is the name of the module, and the third argument is an arra
 
 A `subModules` array, which is composed of other `Module`s, can be set to import this module's base type into the other modules, and to use import modules, similarly to Haxe.
 
-Also similarly to `Script`, this class has the methods `onParsingError` and `onProgramError`, along with `onTypeError` that is called when a type in the module fails to initialize.
+Like `Script`, this class has the methods `onParsingError` and `onProgramError`, with the addition of `onTypeError`, that is called when a type within this Module fails to initialize.
 
 ### [`ImportModule`](../blob/main/insanity/ImportModule.hx)
 
-Extends `Module`. This will only parse import and using classes.
+Extends `Module`. This will only parse import and using declarations.
 
 ```haxe
 var path:String = 'test/source/import.hxs';
 var importModule:ImportModule = new ImportModule(File.getContent(path), path);
 ```
 
-When included in a `Module`'s sub-modules array, it will set all of it's imports and usings on the module.
+When in a `Module`'s sub-modules array, all of these declarations will be imported on the Module.
 
 ### Finishing up
 
 Once all modules are added to an environment, simply **call `[Environment].start()` to finish initializing all types!**
 
-If you want to make all of your types importable in a `Script`, include an `Environment` in the third argument of it's constructor!
+If you want to make all of your types importable in your `Script`s, include the respective `Environment` in the third argument of their constructors!
 
 ## Example
 
-At last, this (relatively...) small example will load scripts located in "test/scripts", and modules located in "test/source", with the ".hxs" format...
+At last, the following (relatively...) small example will load scripts located in "test/scripts", and modules located in "test/source", with the ".hxs" format (to distinguish from ".hx")!
 
 ```haxe
 import sys.io.File;
