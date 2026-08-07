@@ -55,14 +55,14 @@ Like `Script`, this class has the methods `onParsingError` and `onProgramError`,
 
 ### [`ImportModule`](../blob/main/insanity/ImportModule.hx)
 
-Extends `Module`. This will only parse import and using declarations.
+Extends `Module`, only to parse import and using statements and is pretty much synonymous with Haxe's [import module](https://haxe.org/manual/type-system-import-defaults.html).
 
 ```haxe
 var path:String = 'test/source/import.hxs';
 var importModule:ImportModule = new ImportModule(File.getContent(path), path);
 ```
 
-When in a `Module`'s sub-modules array, all of these declarations will be imported on the Module.
+When in a `Module`'s sub-modules array, all of these statements will be imported on said Module.
 
 ### Finishing up
 
