@@ -11,3 +11,5 @@
 * [Library differences](Library-differences)
 * [Working with abstracts](Working-with-abstracts)
 * [Defining scripted types](Defining-scripted-types)
+
+* [Acknowledgements](Acknowledgements)
