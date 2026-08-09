@@ -97,26 +97,24 @@ final fileType:String = '.hxs';
 var modules:Array<Module> = [];
 if (FileSystem.exists(sourcePath) && FileSystem.isDirectory(sourcePath)) {
 	function readModules(dir:String, ?subModules:Array<Module>) {
-		subModules = (subModules == null ? [] : subModules.copy()); // so sub-modules dont leak into previous packages
+		subModules = (subModules == null ? [] : subModules.copy()); // so sub-modules arent imported into wrong packages...
 		
-		var modulesInFolder:Array<Module> = [];
 		var subDirectories:Array<String> = [];
 		
 		for (file in FileSystem.readDirectory(dir)) {
-			var path:String = '$dir/$file';
+			final path:String = '$dir/$file';
 			
 			if (FileSystem.isDirectory(path)) {
 				subDirectories.push(path);
 			} else if (file == 'import$fileType') {
-				var module:ImportModule = new ImportModule(File.getContent(path), path);
-				subModules.push(module);
+				subModules.push(new ImportModule(File.getContent(path), path));
 			} else if (file.endsWith(fileType)) {
 				var pack:Array<String> = dir.replace('$sourcePath/', '').replace(sourcePath, '').split('/');
 				if (pack[0].length == 0) pack.shift();
 				
 				var module:Module = new Module(File.getContent(path), file.replace(fileType, ''), pack, path);
 				module.subModules = subModules;
-				modulesInFolder.push(module);
+				
 				subModules.push(module);
 				modules.push(module);
 			}
@@ -126,6 +124,7 @@ if (FileSystem.exists(sourcePath) && FileSystem.isDirectory(sourcePath)) {
 		for (sub in subDirectories)
 			readModules(sub, subModules);
 	}
+	
 	readModules(sourcePath);
 }
 
