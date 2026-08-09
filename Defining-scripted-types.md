@@ -1,5 +1,22 @@
 You can define scripted types in the following ways...
 
+## Supported types in Hscript
+
+Currently, you can define the following types in scripts...
+- [x] [**Classes**](https://haxe.org/manual/types-class-instance.html)
+  - [ ] [Abstract classes](https://haxe.org/manual/types-abstract-class.html)
+- [x] [**Interfaces**](https://haxe.org/manual/types-interfaces.html)
+- [x] [**Enums**](https://haxe.org/manual/types-enum-instance.html)
+- [x] [**Typedefs**](https://haxe.org/manual/type-system-typedef.html)
+  - [x] **Alias**
+  - [x] **Struct / json***
+    - Can be defined but are ignored by Hscript due to [technical limitations](#Imports).
+- [ ] [Abstracts](https://haxe.org/manual/types-abstract.html)
+  - [ ] Enum abstracts
+
+Support for currently unsupported types is planned to be introduced in the near future.<br>
+[Defining fields at module level](https://haxe.org/blog/module-level-fields/) is also supported within scripted modules!
+
 ## Scripts
 
 You can simply declare types within your scripts!
@@ -21,21 +38,5 @@ The only caveat to doing this is that script defined types (maybe obviously) can
 
 ## Modules
 
-Modules work (almost) exactly the same you would expect in Haxe!
-
-Currently, you can define the following types in scripts...
-- [x] [**Classes**](https://haxe.org/manual/types-class-instance.html)
-  - [ ] [Abstract classes](https://haxe.org/manual/types-abstract-class.html)
-- [x] [**Interfaces**](https://haxe.org/manual/types-interfaces.html)
-- [x] [**Enums**](https://haxe.org/manual/types-enum-instance.html)
-- [x] [**Typedefs**](https://haxe.org/manual/type-system-typedef.html)
-  - [x] **Alias**
-  - [x] **Struct / json***
-    - Can be defined but are ignored by Hscript due to [technical limitations](#Imports).
-- [ ] [Abstracts](https://haxe.org/manual/types-abstract.html)
-  - [ ] Enum abstracts
-
-Support for currently unsupported types is planned to be introduced in the near future.<br>
-[Defining fields at module level](https://haxe.org/blog/module-level-fields/) is also supported within scripted modules!
-
+Modules work (almost) exactly the same you would expect in Haxe!<br>
 Look at the [Loading scripts](https://github.com/inky03/hscript-insanity/wiki/Loading-scripts) page to learn how to implement modules in your project.
