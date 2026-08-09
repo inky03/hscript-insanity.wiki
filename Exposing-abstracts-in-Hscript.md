@@ -10,7 +10,6 @@ You can apply this to abstracts from external libraries with [`Compiler.addMetad
 Once applied, the abstract can be imported and used in scripts via `cast`!
 
 ## Limitations
-- Overload operators currently don't work, and casting from/to types may be amply degraded due to type parameters not being enforced at runtime.
-	- This is a limitation with Haxe. Mostlys.
 - The abstract macro currently faces a lot of compilation errors.
 	- It's recommended to only expose abstracts that use simple types rather than [compound](https://haxe.org/manual/types.html#define-compound-type) to avoid running into unexpected errors.
+- See the [Working with abstracts](Working-with-abstracts) page for some limitations with abstracts in Hscript.
