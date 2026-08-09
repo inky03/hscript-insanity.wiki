@@ -6,3 +6,6 @@
 * [Exposing abstracts in Hscript](Exposing-abstracts-in-Hscript)
 * [Loading scripts](Loading-scripts)
 * [Settings](Settings)
+
+### Working with HScriptInsanity
+* [Library differences](Library-differences)
