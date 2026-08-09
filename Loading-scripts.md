@@ -5,7 +5,7 @@
 
 This refers to the standard Hscript syntax scripts, and is pretty straightforward.
 
-### [`Script`](../blob/main/insanity/Script.hx)
+### [`insanity.Script`](../blob/main/insanity/Script.hx)
 
 This is a tiny wrapper for the Hscript interpreter and parser, and allows you to easily execute script code from a string!<br>
 The following example will execute script code from a file...
@@ -26,7 +26,7 @@ To call a method defined in a `Script`, use `[Script].call('functionName', [argu
 This refers to scripted modules!<br>
 Unlike script files, the implementation to run through the folder structure mostly depends on the user (you, perhaps), however you are equipped with a few classes to handle the heavier work of parsing and initializing this structure.
 
-### [`Environment`](../blob/main/insanity/Environment.hx)
+### [`insanity.Environment`](../blob/main/insanity/Environment.hx)
 
 This is the environment all of our Creatures will inhabit, and is the base of our module structure.<br>
 This "container" basically allows all modules and scripts to know each other and be used within it!
@@ -37,7 +37,7 @@ var env:Environment = new Environment([module1, module2, ...]);
 
 The first (and only) argument of an `Environment` expects an array of `Module`s, so you can create your Modules before the Environment - although that is the recommended (and more performant) way of creating an Environment, this argument can be omitted and `[Environment].addModule(module)` can be used to manually add modules instead.
 
-### [`Module`](../blob/main/insanity/Module.hx)
+### [`insanity.Module`](../blob/main/insanity/Module.hx)
 
 This class is similar to a `Script`, but is used to load module code instead.<br>
 The following example will parse module code from a file...
@@ -53,7 +53,7 @@ A `subModules` array, which is composed of other `Module`s, can be set to import
 
 Like `Script`, this class has the methods `onParsingError` and `onProgramError`, with the addition of `onTypeError`, that is called when a type within this Module fails to initialize.
 
-### [`ImportModule`](../blob/main/insanity/ImportModule.hx)
+### [`insanity.ImportModule`](../blob/main/insanity/ImportModule.hx)
 
 Extends `Module`, only to parse import and using statements and is pretty much synonymous with Haxe's [import module](https://haxe.org/manual/type-system-import-defaults.html).
 
