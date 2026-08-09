@@ -21,30 +21,16 @@ You can use the `insanity.Script` class to easily execute code from a string! Lo
 
 ### Scripted types
 
-The ability to define new types in scripts is the largest feature available in this library.<br>
+The ability to define new types in scripts is the largest feature available in this library!<br>
 Scripted types can be defined within both Hscript scripts and [modules](#Module-parsing).
 
-Currently, you can define the following types in scripts...
-- [x] [**Classes**](https://haxe.org/manual/types-class-instance.html)
-  - [ ] [Abstract classes](https://haxe.org/manual/types-abstract-class.html)
-- [x] [**Interfaces**](https://haxe.org/manual/types-interfaces.html)
-- [x] [**Enums**](https://haxe.org/manual/types-enum-instance.html)
-- [x] [**Typedefs**](https://haxe.org/manual/type-system-typedef.html)
-  - [x] **Alias**
-  - [x] **Struct / json***
-    - Can be defined but are ignored by Hscript due to [technical limitations](#Imports).
-- [ ] [Abstracts](https://haxe.org/manual/types-abstract.html)
-  - [ ] Enum abstracts
-
-Support for currently unsupported types is planned to be introduced in the near future!
+Refer to the [Defining scripted types](Defining-scripted-types) page.
 
 ### Module parsing
 
 You can use the `insanity.Module` class to execute module code from a string, and create custom modules and types! Look at the [Loading scripts](https://github.com/inky03/hscript-insanity/wiki/Loading-scripts) page to learn how to implement this, along with a scripted "source" folder similar to the real Haxe language, in your project with HscriptInsanity!
 
 Type definitions are currently limited to what is listed in the [Scripted types](#Scripted-types) section above.
-
-[Defining fields at module level](https://haxe.org/blog/module-level-fields/) is also supported within scripted modules!
 
 ### Abstracts
 
