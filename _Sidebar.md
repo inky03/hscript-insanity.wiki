@@ -1,5 +1,6 @@
 ## HscriptInsanity
 * [Home](Home)
+* [Acknowledgements](Acknowledgements)
 
 ### Working with source code
 * [Extending Haxe classes in Hscript](Extending-Haxe-classes-in-Hscript)
@@ -11,5 +12,3 @@
 * [Library differences](Library-differences)
 * [Working with abstracts](Working-with-abstracts)
 * [Defining scripted types](Defining-scripted-types)
-
-* [Acknowledgements](Acknowledgements)
