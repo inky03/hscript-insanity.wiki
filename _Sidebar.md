@@ -9,3 +9,4 @@
 
 ### Working with HScriptInsanity
 * [Library differences](Library-differences)
+* [Working with abstracts](Working-with-abstracts)
