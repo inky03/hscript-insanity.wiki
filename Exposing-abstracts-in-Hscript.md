@@ -4,10 +4,11 @@
 To make an abstract usable in Hscript, include the following metadata in your abstract:
 ```haxe
 @:build(insanity.backend.macro.AbstractMacro.build())
+abstract ... {} // your abstract code here
 ```
 You can apply this to abstracts from external libraries with [`Compiler.addMetadata`](https://api.haxe.org/haxe/macro/Compiler.html#addMetadata) or [`Compiler.addGlobalMetadata`](https://api.haxe.org/haxe/macro/Compiler.html#addGlobalMetadata).
 
-Once applied, the abstract can be imported and used in scripts via `cast`!
+Once applied, the abstract can be imported and used in scripts! See the [Working with abstracts](Working-with-abstracts) page to learn how to use them.
 
 ## Limitations
 - The abstract macro currently faces a lot of compilation errors.
