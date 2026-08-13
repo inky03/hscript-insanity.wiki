@@ -21,7 +21,7 @@ trace(getColorRedChannel(FlxColor.PURPLE)); // 128
 Features such as operator overloading (including array and field resolving) are supported, so you might be able to use them with some precautions!
 
 ```haxe
-var colorAddition = (cast(FlxColor.RED, FlxColor) + cast(FlxColor.BLUE, FlxColor));
+var colorAddition = (FlxColor.RED + FlxColor.BLUE);
 
 trace(colorAddition.toHexString()); // 0xFFFF00FF
 ```
