@@ -34,7 +34,7 @@ new Message('hello world!').alert(); // hello world!
 ```
 
 The code example above should work correctly in a script.<br>
-The only caveat to doing this is that script defined types (maybe obviously) can't be imported in any other scripts by default.
+The only caveat to doing this is that script defined types can't be imported in any other scripts by default (maybe obviously).
 
 ## Modules
 
