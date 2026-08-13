@@ -1,34 +1,44 @@
 > [!IMPORTANT]
 > Abstracts have to be [exposed with a build macro beforehand](Exposing-abstracts-in-Hscript)!
 
-To get an "abstract" from a value, you can use `cast`...
+To turn a value into an "abstract", you can use `cast`...
 
 ```haxe
 var color:FlxColor = cast sprite.color; // cast(sprite.color, FlxColor) is valid, too!
 
-color.red; color.green; color.blue; // this should all work after!
+color.red; color.green; color.blue; // this should all work afterwards!
 ```
 
-You should also be able to do implicit casts on function arguments and return values!
+You can also perform implicit casts on function arguments and return values!
 
 ```haxe
-function getColorRed(color:FlxColor):Int { return color.red; }
+function getColorRedChannel(color:FlxColor):Int { return color.red; }
 
-trace(getColorRed(0xff0000)); // 255
-trace(getColorRed(FlxColor.PURPLE)); // 128
+trace(getColorRedChannel(0xff0000)); // 255
+trace(getColorRedChannel(FlxColor.PURPLE)); // 128
+```
+
+Features such as operator overloading (including array and field resolving) are supported, so you might be able to use them with some precautions!
+
+```haxe
+var colorAddition = (cast(FlxColor.RED, FlxColor) + cast(FlxColor.BLUE, FlxColor));
+
+trace(colorAddition.toHexString()); // 0xFFFF00FF
 ```
 
 ## Limitations
 
-Although abstracts are supported in HscriptInsanity, they have a lot of technical limitations (unfortunately working around these limitations would be incredibly difficult).
+Although abstracts are supported in HscriptInsanity, a lot of technical limitations are present.
 
-One of the main limitations is that you must **directly cast** any value into an abstract. Setting a property from an abstract will also not actually modify the value in place, thus, you must set the variable directly after modifying said property.
+- One of the main limitations is that you must **directly cast** any value into an abstract. Setting a property from an abstract will also not actually modify the value in place, thus, you must set the variable directly after modifying said property.
+  
+  ```haxe
+  cast(sprite.color, FlxColor).green = 255; // this will not change sprite.color...
+  sprite.color = (cast(sprite.color, FlxColor).green = 255); // ...so it must be directly set
+  ```
 
-```haxe
-cast(sprite.color, FlxColor).green = 255; // this will not change sprite.color...
-sprite.color = (cast(sprite.color, FlxColor).green = 255); // ...so it must be directly set
-```
+  Casting types to abstracts and viceversa may also be degraded in some cases due to Haxe not enforcing type parameters at runtime.
 
-To add on top of that, casting abstracts may be greatly degraded in some cases due to Haxe not enforcing type parameters at runtime.
-
-Another current limitation is that operator overloading currently doesn't work; although, support is planned in the future...
+- Due to implementation reasons...
+  - There may be some edge cases where return values, or modifications of the abstract in place, may not be exact with Haxe. This may be remedied in the future.
+  - Postincrement `(A ++)` and postdecrement `(A --)` are currently unsupported. An error will be thrown if there's an attempt to use them. This will be fixed in the future.
