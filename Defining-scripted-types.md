@@ -45,7 +45,7 @@ A handful of the issues below arise from type parameters being stripped at runti
 
 - Abstracts
   - **Still rather experimental!!!** You might encounter bugs or inconsistent behaviors for the time being, but they're still being fixed.
-  - Typing may be degraded. This is also the case when using [compiled abstracts](Working-with-abstracts).
+  - Typing may be degraded. This is also the case when using [compiled abstracts](Working-with-abstracts#Limitations).
 
 - Typedefs
   - Struct / json typedefs are parsed without errors but are not enforced or checked at runtime.
