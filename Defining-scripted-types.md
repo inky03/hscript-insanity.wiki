@@ -1,4 +1,4 @@
-HscriptInsanity supports defining types (such as classes or enums) within scripts! Below is a small list of what you can do with this library...
+HscriptInsanity supports defining types (such as classes or enums) within scripts! Below is a comprehensive list of what you can do with this library...
 
 ## Supported types in Hscript
 
@@ -11,8 +11,8 @@ Currently, you can define the following types in scripts...
   - [x] **Alias**
   - [x] **Struct / json***
     - Can be defined but are ignored by Hscript due to [technical limitations](#Imports).
-- [ ] [Abstracts](https://haxe.org/manual/types-abstract.html)
-  - [ ] Enum abstracts
+- [X] [Abstracts](https://haxe.org/manual/types-abstract.html)
+  - [X] Enum abstracts
 
 Support for currently unsupported types is planned to be introduced in the near future.<br>
 [Defining fields at module level](https://haxe.org/blog/module-level-fields/) is also supported within scripted modules!
