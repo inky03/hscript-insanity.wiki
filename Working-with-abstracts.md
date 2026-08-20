@@ -9,7 +9,7 @@ var color:FlxColor = cast sprite.color; // cast(sprite.color, FlxColor) is valid
 color.red; color.green; color.blue; // this should all work afterwards!
 ```
 
-You can also perform implicit casts on function arguments and return values!
+You can also implicitly cast values on function arguments and return values!
 
 ```haxe
 function getColorRedChannel(color:FlxColor):Int { return color.red; }
