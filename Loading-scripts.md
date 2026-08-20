@@ -1,6 +1,3 @@
-> [!WARNING]
-> Documentation for most classes mentioned in this page is still missing. I intend on resolving this soon!
-
 ## Loading script files
 
 For standard Hscript scripts...
