@@ -27,3 +27,5 @@ A small amount of metadatas from Haxe are supported in HscriptInsanity scripts, 
   @:snapshot class TestClass { ... }
   ```
   Do note this is only guaranteed to work properly with Haxe types / source compiled classes, and behavior may become undefined when recording variables that store scripted types.
+
+  To order a snapshot in your code, you can call `Environment.snapshot()`, or `Module.snapshot()` for a specific module! This will allow the state to be restored next initialization. You can access all snapshots in the static variable `Module.snapshots`.
