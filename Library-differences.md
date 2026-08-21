@@ -34,9 +34,7 @@ Type definitions are currently limited to what is listed in the [Scripted types]
 
 ### Abstracts
 
-Some abstract, and enum abstract features are supported!! See the page [Exposing abstracts in Hscript](Exposing-abstracts-in-Hscript) to see what you can or cannot currently do with abstracts in scripts.
-
-You can use `cast` to cast a type to an abstract.
+Abstract and enum abstract features are supported!! See the page [Working wtih abstracts](Working-with-abstracts) to see what you can or cannot do with abstracts in scripts.
 
 ```hx
 import flixel.util.FlxColor;
@@ -48,6 +46,25 @@ var color:FlxColor = cast 0xff0040; // you can also use cast(0xff0040, FlxColor)
 trace(colorToString(color)); // (red: 255 | green: 0 | blue: 64)
 color.green = FlxColor.GREEN.green;
 trace(colorToString(color)); // (red: 255 | green: 128 | blue: 64)
+```
+
+
+### `@:structInit` construction support
+
+Classes defined with the `@:structInit` metadata can be constructed in Hscript by passing a struct / JSON object!
+
+> [!WARNING]
+> Struct init classes without constructors can still be created by using `new` (unlike Haxe).
+
+```haxe
+var pos:insanity.backend.Expr.Position = {origin: 'me', line: 0};
+trace(pos); // insanity.backend.Expr.Position
+trace(pos.origin); // "me"
+
+function returnPosition():insanity.backend.Expr.Position return {origin: 'not me', line: 1};
+var pos = returnPosition();
+trace(pos); // insanity.backend.Expr.Position
+trace(pos.origin); // "not me"
 ```
 
 
@@ -246,5 +263,5 @@ var map:Map<Int, String> = [for (i in 0 ... 5) i => 'number ${i}'];
   - You can clone a class that makes use of `@:hlNative` via [`HLMacro`](../blob/main/insanity/backend/macro/HLMacro.hx), to fix and make it properly usable in Hscript.
     - This fix is only applied in the `Math` class by default.
   - An internal limitation where attempting to call methods with 9 arguments or more threw a **"Too many arguments"** error has now been circumvented (also via [`HLMacro`](../blob/main/insanity/backend/macro/HLMacro.hx)).
-    - This also extended to creating instances that have big constructors, making some classes completely unusable in this target, but should also be fixed now.
+    - This also extended to classes with constructors with 9 arguments or more, making them impossible to instantiate; this too should be fixed!
     - This fix is automatically applied to every class when targetting HashLink; if you encounter any compiling errors, please open an issue!
