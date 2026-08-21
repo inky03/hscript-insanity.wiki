@@ -213,6 +213,11 @@ trace('I\'m old!');
 #end
 ```
 
+The `#error` command is also supported (if you ever need to use this).
+
+```haxe
+#error 'ouch'
+```
 
 ### Map declaration
 
@@ -234,3 +239,12 @@ trace(Type.typeof(array));
 ```haxe
 var map:Map<Int, String> = [for (i in 0 ... 5) i => 'number ${i}'];
 ```
+
+
+### Platform-specific
+- **Hashlink**
+  - You can clone a class that makes use of `@:hlNative` via [`HLMacro`](../../blob/main/insanity/backend/macro/HLMacro.hx), to fix and make it properly usable in Hscript.
+    - This fix is only applied in the `Math` class by default.
+  - An internal limitation where attempting to call methods with 9 arguments or more threw a **"Too many arguments"** error has now been circumvented (also via [`HLMacro`](../../blob/main/insanity/backend/macro/HLMacro.hx)).
+    - This also extended to creating instances that have big constructors, making some classes completely unusable in this target, but should also be fixed now.
+    - This fix is automatically applied to every class when targetting HashLink; if you encounter any compiling errors, please open an issue!
