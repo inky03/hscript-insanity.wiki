@@ -1,9 +1,12 @@
 A small amount of metadatas from Haxe are supported in HscriptInsanity scripts, along with some library-specific ones...
 
 ## Supported Haxe metadata
-- `@:bypassAccessor` 
+- `@:bypassAccessor`
+  - This is only enforced on scripted fields and real classes' private fields can still be accessed without it (this may change in the future?)
 - `@:forward(field1, field2)` is supported in scripted abstract declarations
-- `@:enum` is supported to declare scripted enum abstracts (`enum abstract` also works and is preferrable however)
+- `@:structInit` is supported in scripted class declarations
+- `@:enum` is supported to declare scripted enum abstracts
+  - `enum` modifier also works and should be preferred; this only exists for compatibility...
 
 ## HscriptInsanity metadata
 - `@:safe` can be used in scripted class declarations to catch exceptions thrown from instances. In the case this occurs, `onInstanceError` will be called on the scripted class implementation.
@@ -14,7 +17,7 @@ A small amount of metadatas from Haxe are supported in HscriptInsanity scripts, 
     }
   }
   ```
-  Do keep in mind that the interpreter's behavior may be impacted from caught exceptions.
+  Do keep in mind that the interpreter's behavior could become more unpredictable after an exception catch.
 - `@:snapshot` can be used in scripted class and abstract declarations to "record" static variables. Must a module be reloaded at any point, the previous state of a static variable should be restored when this metadata is used.
   ```haxe
   class TestClass {
