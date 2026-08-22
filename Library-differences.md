@@ -258,6 +258,10 @@ var map:Map<Int, String> = [for (i in 0 ... 5) i => 'number ${i}'];
 ```
 
 
+### Other
+- Separating numeric literals by underscores is supported (ex. `1_2_3.4_5` (123.45) and `0xff_00_00` (0xff0000))! See this [test unit](https://github.com/HaxeFoundation/haxe/blob/development/tests/unit/src/unit/TestNumericSeparator.hx) (undocumented)
+
+
 ### Platform-specific
 - **Hashlink**
   - You can clone a class that makes use of `@:hlNative` via [`HLMacro`](../blob/main/insanity/backend/macro/HLMacro.hx), to fix and make it properly usable in Hscript.
