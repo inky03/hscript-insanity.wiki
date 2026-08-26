@@ -3,15 +3,13 @@ This library's main goal is to implement most of the original Haxe language into
 
 ## Should I use HscriptInsanity?
 
-Perchance.
-
 Since this fork introduces a lot of features (seen below), it does have the disadvantage of performing relatively slower.<br>
 Speed isn't a huge priority for me right now, but I hope to make performance improvements and optimizations after the main feature set is finished.<br>
 (If you think you can help improve this project, feel free to open issues or pull requests, too!)
 
-* The original [Hscript](https://github.com/HaxeFoundation/hscript) library is better suited for simple prototyping and evaluating small expressions! As such, it should be a bit faster and more lightweight.
+* The original [Hscript](https://github.com/HaxeFoundation/hscript) library is better suited for simple prototyping and evaluating small expressions! As such, it should be faster and more lightweight.
 
-* But if you want Haxe's high range of features on your hands, or to implement heavy modding support in your project, consider giving this library a shot!
+* But if you want Haxe's high range of features on your hands, or to implement heavy modding support in your project, consider giving this fork a shot!
 
 ## What's new?
 
@@ -269,3 +267,12 @@ var map:Map<Int, String> = [for (i in 0 ... 5) i => 'number ${i}'];
   - An internal limitation where attempting to call methods with 9 arguments or more threw a **"Too many arguments"** error has now been circumvented (also via [`HLMacro`](../blob/main/insanity/backend/macro/HLMacro.hx)).
     - This also extended to classes with constructors with 9 arguments or more, making them impossible to instantiate; this too should be fixed!
     - This fix is automatically applied to every class when targetting HashLink; if you encounter any compiling errors, please open an issue!
+
+## What's... old
+
+A small list of features that haven't been carried over from the original Hscript library, or have been removed...
+
+- The `hscriptPos` define has been removed in this fork as I don't think it has many benefits for it's scope... line positions are tracked always instead.
+- This fork doesn't support Hscript's [`Live`](https://github.com/HaxeFoundation/hscript/blob/master/hscript/Live.hx) class feature, however you can still use [scripted classes](Defining-scripted-types) (which should be more or less similar in concept).
+- Hscript's [`Colorizer`](https://github.com/HaxeFoundation/hscript/blob/master/hscript/Colorizer.hx) doesn't exist in this library, however I'm considering on implementing it in this fork eventually!
+- `Checker` is currently broken in this fork (sorry...). This will be fixed eventually!
