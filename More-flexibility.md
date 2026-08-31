@@ -8,7 +8,7 @@ Compiler.addGlobalMetadata('package', '@:build(insanity.backend.macro.Patcher.pa
 
 You can use this feature to patch all calls from Haxe's `Type` and `Reflect` classes to HscriptInsanity's implementations of them, as well as `Std.isOfType` or `A is B`. This will allow source code classes to access fields created in scripted types via these classes!
 
-You can also pass `true` as an argument to this macro function, which will turn fields and function arguments of `Class<T>` and `Enum<T>` types into Dynamics. Be wary as this feature could lead to more unstability and will NOT work on every class, although it can be useful if you want a class in source code to be able to construct a scripted type.
+You can also pass `true` as an argument to this build function, which will turn fields and function arguments of `Class<T>` and `Enum<T>` types into Dynamics. Be wary as this feature could lead to more unstability and will NOT work on every class, although it can be useful if you want a class in source code to be able to construct a scripted type.
 
 This patch could impact performance, so only use it where you deem useful or necessary!
 
