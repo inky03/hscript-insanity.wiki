@@ -1,0 +1,27 @@
+HscriptInsanity has a small class with macros named [`Patcher`](../blob/main/insanity/backend/macro/Patcher.hx) that can "patch up" source code classes to bring more interactivity with scripts!
+
+### `patch`
+An example of how to use this patch...
+```haxe
+Compiler.addGlobalMetadata('package', '@:build(insanity.backend.macro.Patcher.patch())')
+```
+
+You can use this feature to patch all calls from Haxe's `Type` and `Reflect` classes to HscriptInsanity's implementations of them, as well as `Std.isOfType` or `A is B`. This will allow source code classes to access fields created in scripted types via these classes!
+
+You can also pass `true` as an argument to this macro function, which will turn fields and function arguments of `Class<T>` and `Enum<T>` types into Dynamics. Be wary as this feature could lead to more unstability and will NOT work on every class, although it can be useful if you want a class in source code to be able to construct a scripted type.
+
+This patch could impact performance, so only use it where you deem useful or necessary!
+
+### `buildHLClass` (for HashLink)
+An example of how to use this patch...
+```haxe
+#if hl
+@:build(insanity.backend.macro.Patcher.buildHLClass(Math)) class HLMath {}
+#end
+
+// note this particular class is already patched for insanity!! this is only a demonstration
+```
+
+You can build a sort of "proxy" for a HashLink class with this patch, which essentially reimplements a class but removing the `@:hlNative` metadata in any applicable fields, which allows Hscript to access them correctly again!<br>
+
+To not affect performance in Haxe compiled code, this macro is supposed to be run on top of an empty class, which must subsequently and ideally be set in [`Config`](Settings) as a type proxy.
