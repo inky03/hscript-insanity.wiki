@@ -19,7 +19,7 @@ that allows you to configure certain behaviors with Hscript!
   By default, all bottom level modules are imported (`'' => IAll`)
 - **`typeProxy`** is a map that serves to redirect a class to another. This can be specially useful if you need to use sandboxed versions of classes to prevent jailbreaking.<br>
   By default, the classes `Std`, `Type` and `Reflect` are redirected to `InsanityStd`, `InsanityType` and `InsanityReflect` respectively, that allow the library's scripting to interact properly with certain cases.
-- **`blacklist`** allows you to assign class or package paths to completely block in scripts. The map contains four blacklist modes with an array you can append to...
+- **`blacklist`** allows you to assign class or package paths to completely block in scripts. The map contains four blacklist modes with a map you can append to...
   ```haxe
   ByPackage(false)
   // blacklists all types in the specified packages, excluding sub-packages
@@ -33,4 +33,7 @@ that allows you to configure certain behaviors with Hscript!
   ByType
   // blacklists only specific types
   ```
-  Nothing is blacklisted by default!
+  Only `InsanityUnsafeType` is blacklisted by default!
+  
+> [!IMPORTANT]
+> `blacklist` now has a map instead of an array for every blacklist mode for (hopefully) better performance. Should be simple to fix as setting the path's name as the key and using `true` as the value!
