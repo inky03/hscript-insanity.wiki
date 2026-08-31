@@ -1,6 +1,6 @@
 HscriptInsanity has a small utility class named [`Patcher`](../blob/main/insanity/backend/macro/Patcher.hx) with macro functions that can "patch" source code classes. This can help bring more interactivity between source code and scripts!
 
-### `patch`
+### `Patcher.patch(extreme:Bool = false)`
 An example of how to use this patch...
 ```haxe
 Compiler.addGlobalMetadata('package', '@:build(insanity.backend.macro.Patcher.patch())')
@@ -12,7 +12,7 @@ You can also pass `true` as an argument to this build function, which will turn 
 
 This patch could impact performance, so only use it where you deem useful or necessary!
 
-### `buildHLClass` (for HashLink)
+### `Patcher.buildHLClass(cls:Class<Dynamic>)` (for HashLink)
 An example of how to use this patch...
 ```haxe
 #if hl
