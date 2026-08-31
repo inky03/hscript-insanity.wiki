@@ -1,4 +1,4 @@
-HscriptInsanity has a small class with macros named [`Patcher`](../blob/main/insanity/backend/macro/Patcher.hx) that can "patch up" source code classes to bring more interactivity with scripts!
+HscriptInsanity has a small utility class named [`Patcher`](../blob/main/insanity/backend/macro/Patcher.hx) with macro functions that can "patch" source code classes. This can help bring more interactivity between source code and scripts!
 
 ### `patch`
 An example of how to use this patch...
