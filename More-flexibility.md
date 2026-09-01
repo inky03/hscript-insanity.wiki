@@ -19,7 +19,7 @@ An example of how to use this patch...
 @:build(insanity.backend.macro.Patcher.buildHLClass(Math)) class HLMath {}
 #end
 
-// note this particular class is already patched for insanity!! this is only a demonstration
+// note this particular class is already patched and included in insanity by default!! this is only a demonstration
 ```
 
 You can build a sort of "proxy" for a HashLink class with this patch, which essentially reimplements a class without the `@:hlNative` metadata in any applicable fields, which allows Hscript to access them correctly again!<br>
