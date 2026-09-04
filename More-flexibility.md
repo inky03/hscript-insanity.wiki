@@ -1,9 +1,9 @@
-HscriptInsanity has a small utility class named [`Patcher`](../blob/main/insanity/backend/macro/Patcher.hx) with macro functions that can "patch" source code classes. This can help bring more interactivity between source code and scripts!
+HscriptInsanity has a small utility class named [`Patcher`](../blob/main/insanity/macro/Patcher.hx) with macro functions that can "patch" source code classes. This can help bring more interactivity between source code and scripts!
 
 ### `Patcher.patch(extreme:Bool = false)`
 An example of how to use this patch...
 ```haxe
-Compiler.addGlobalMetadata('package', '@:build(insanity.backend.macro.Patcher.patch())')
+Compiler.addGlobalMetadata('package', '@:build(insanity.macro.Patcher.patch())')
 ```
 
 You can use this feature to patch all calls from Haxe's `Type` and `Reflect` classes to HscriptInsanity's implementations of them, as well as `Std.isOfType` or `A is B`. This can make source code classes more flexible and able to interact more with scripted types!
@@ -16,7 +16,7 @@ This patch could impact performance, so only use it where you deem useful or nec
 An example of how to use this patch...
 ```haxe
 #if hl
-@:build(insanity.backend.macro.Patcher.buildHLClass(Math)) class HLMath {}
+@:build(insanity.macro.Patcher.buildHLClass(Math)) class HLMath {}
 #end
 
 // note this particular class is already patched and included in insanity by default!! this is only a demonstration
