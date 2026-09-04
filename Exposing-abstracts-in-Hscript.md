@@ -1,6 +1,6 @@
 To make an abstract usable in Hscript, include the following metadata in the declaration:
 ```haxe
-@:build(insanity.backend.macro.AbstractMacro.build())
+@:build(insanity.macro.AbstractMacro.build())
 abstract MyAbstract(Blah) {} // your abstract code here
 ```
 You can apply this to abstracts from external libraries with [`Compiler.addMetadata`](https://api.haxe.org/haxe/macro/Compiler.html#addMetadata) or [`Compiler.addGlobalMetadata`](https://api.haxe.org/haxe/macro/Compiler.html#addGlobalMetadata).<br>
