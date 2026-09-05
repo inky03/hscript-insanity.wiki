@@ -1,7 +1,7 @@
 To make Haxe classes extendable for scripting, run [`Compiler.addGlobalMetadata('', '@:build(insanity.macro.ScriptableMacro.buildScriptable(["exclude"], ["unless"]))')`](../blob/main/insanity/macro/ScriptableMacro.hx)!
 
 The first array will exclude any classes from being injected, the second array will unexclude them, and you can pass a function on the third parameter for further filtering, if you need to cherry pick.<br>
-Theres 2 additional boolean parametersafter that also allow you to perform more risky injection (see documentation) if so desired.
+Theres 2 additional boolean parameters after that also allow you to perform more risky injection (see documentation) if so desired.
 
 ## What if I don't want scripted classes?
 
