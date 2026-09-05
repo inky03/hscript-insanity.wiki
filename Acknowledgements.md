@@ -20,5 +20,5 @@ I recommend checking out all of them if you wanna explore any alternatives!
 
 ## Robots
 
-None of the code on this project, or information on this wiki, is part of LLM output ("AI generated").<br>
-I also do not endorse the usage of my code for the purpose of training machine learning algorithms.
+None of the code on this project, or it's documentation (including this wiki), is LLM output ("AI generated").<br>
+I do not endorse the usage of my code for the purpose of training machine learning algorithms. See [license](../LICENSE-insanity)
