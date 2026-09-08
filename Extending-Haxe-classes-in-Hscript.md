@@ -3,6 +3,8 @@ To make Haxe classes extendable for scripting, run [`Compiler.addGlobalMetadata(
 The first array will exclude any classes from being injected, the second array will unexclude them, and you can pass a function on the third parameter for further filtering, if you need to cherry pick.<br>
 Theres 2 additional boolean parameters after that also allow you to perform more risky injection (see documentation) if so desired.
 
+You can get a map with every scriptable class in `insanity.backend.types.Scripted.ScriptedTools.scriptableClasses`.
+
 ## What if I don't want scripted classes?
 
 You can now add the [`insanity.noScriptableTypes`](Defines) define to disable scripted classes and types entirely!
