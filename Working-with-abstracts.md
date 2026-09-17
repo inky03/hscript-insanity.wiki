@@ -41,4 +41,4 @@ Although abstracts are supported in HscriptInsanity, a lot of technical limitati
 
 - Due to implementation reasons...
   - There may be some edge cases where return values, or modifications of the abstract in place, may not be exact with Haxe. This may be remedied in the future.
-  - Postincrement `(A ++)` and postdecrement `(A --)` are currently unsupported. An error will be thrown if there's an attempt to use them. This will be fixed in the future.
+  - Postincrement `(A ++)` and postdecrement `(A --)` are currently unsupported when working with source code abstracts (scripted abstracts will work). An error will be thrown if there's an attempt to use them. This will be fixed in the future.
