@@ -3,6 +3,7 @@ HscriptInsanity has a little utility class called
 that allows you to configure certain behaviors with Hscript!
 
 - **`interpClass`** defines the default interpreter class used on all scripts, modules and scripted instances. This is useful if you desire to have custom behavior within the interpreter.
+- **`argumentOverflow`** can be used to restrict passing in extra arguments than were specified in a function, in such case, "Too many arguments" exceptions will be thrown. Although this sets the default behavior, you may also change it per script with `Interp.argumentOverflow`! For compatibility reasons and some considerations, this is `false` by default.
 - **`preprocessorValues`** is a map containing variables you can check during conditional compilation (i.e. `#if #else #end`). This contains all of the values defined by the Haxe compiler by default, plus an "insanity" define to know this library is being used.
 - **`globalVariables`** is a map that contains variables to include in every script. By default, only the constants `true`, `false` and `null` are set.
 - **`globalImports`** is a map that contains classes to import in the interpreter by default. It uses a string key for the path to the class or package, with an enum as value for the import mode ...
