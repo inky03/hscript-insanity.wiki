@@ -271,6 +271,21 @@ var map:Map<Int, String> = [for (i in 0 ... 5) i => 'number ${i}'];
 
 A small list of features that haven't been carried over from the original Hscript library, or have been removed...
 
+- Due to switch cases being changed to have more parity with Haxe, case values that aren't constant no longer work!
+	```haxe
+	switch ('hi') {
+		case ('h' + 'i'): trace('match');
+		default: trace('nope');
+	}
+	```
+	The example above worked in the original library, but will throw the error **"Unrecognized pattern"** in this fork.
+	You can however, achieve the same goal via [extractors](https://haxe.org/manual/lf-pattern-matching-extractors.html)...
+	```haxe
+	switch ('hi') {
+		case (_ == 'h' + 'i') => true: trace('match');
+		default: trace('nope');
+	}
+	```
 - The `hscriptPos` compilation define has been removed... line positions are always tracked in this fork.
 - This fork doesn't support Hscript's [`Live`](https://github.com/HaxeFoundation/hscript/blob/master/hscript/Live.hx) class feature, however you can still use [scripted classes](Defining-scripted-types) (which should be more or less similar in concept).
 - Hscript's [`Colorizer`](https://github.com/HaxeFoundation/hscript/blob/master/hscript/Colorizer.hx) doesn't exist in this library. It may be implemented eventually!
