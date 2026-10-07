@@ -4,12 +4,10 @@ This library's main goal is to implement most of the original Haxe language into
 ## Should I use HscriptInsanity?
 
 Since this fork introduces a lot of features (seen below), it does have the disadvantage of performing relatively slower.<br>
-Speed isn't a huge priority for me right now, but I hope to make performance improvements and optimizations after the main feature set is finished.<br>
+Performance isn't a huge priority right now, but I hope to make improvements and optimizations after the main feature set is finished.<br>
 (If you think you can help improve this project, feel free to open issues or pull requests, too!)
 
-* The original [Hscript](https://github.com/HaxeFoundation/hscript) library is better suited for simple prototyping and evaluating small expressions! As such, it should be faster and more lightweight.
-
-* But if you want Haxe's high range of features on your hands, or to implement heavy modding support in your project, consider giving this fork a shot!
+The original [Hscript](https://github.com/HaxeFoundation/hscript) library is better suited for simple and quick expressions, as such, it should be faster and more lightweight... but if you want Haxe's high range of features on your hands, or a heavier modding extension in your project, consider giving this fork a shot!
 
 ## What's new?
 
@@ -258,6 +256,7 @@ var map:Map<Int, String> = [for (i in 0 ... 5) i => 'number ${i}'];
 
 ### Other
 - Separating numeric literals by underscores is supported (ex. `1_2_3.4_5` (123.45) and `0xff_00_00` (0xff0000))! See [this test unit](https://github.com/HaxeFoundation/haxe/blob/development/tests/unit/src/unit/TestNumericSeparator.hx) as this feature is undocumented.
+    - `i32`, `i64` and `f64` suffixes in numeric literals are not supported however
 
 
 ### Platform-specific
@@ -278,7 +277,7 @@ A small list of features that haven't been carried over from the original Hscrip
 		default: trace('nope');
 	}
 	```
-	The example above worked in the original library, but will throw the error **"Unrecognized pattern"** in this fork.
+	The above will work in the original library but throw the error **"Unrecognized pattern"** in this fork (and Haxe as well!)
 	You can however, achieve the same goal via [extractors](https://haxe.org/manual/lf-pattern-matching-extractors.html)...
 	```haxe
 	switch ('hi') {
