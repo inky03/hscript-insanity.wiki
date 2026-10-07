@@ -32,7 +32,7 @@ Type definitions are currently limited to what is listed in the [Scripted types]
 
 ### Abstracts
 
-Abstract and enum abstract features are supported!! See the page [Working wtih abstracts](Working-with-abstracts) to see what you can or cannot do with abstracts in scripts.
+Abstract and enum abstract features are supported!! See the page [Working with abstracts](Working-with-abstracts) to see what you can or cannot do with abstracts in scripts.
 
 ```hx
 import flixel.util.FlxColor;
@@ -257,22 +257,21 @@ var map:Map<Int, String> = [for (i in 0 ... 5) i => 'number ${i}'];
 
 
 ### Other
-- Separating numeric literals by underscores is supported (ex. `1_2_3.4_5` (123.45) and `0xff_00_00` (0xff0000))! See this [test unit](https://github.com/HaxeFoundation/haxe/blob/development/tests/unit/src/unit/TestNumericSeparator.hx) (undocumented)
+- Separating numeric literals by underscores is supported (ex. `1_2_3.4_5` (123.45) and `0xff_00_00` (0xff0000))! See [this test unit](https://github.com/HaxeFoundation/haxe/blob/development/tests/unit/src/unit/TestNumericSeparator.hx) as this feature is undocumented.
 
 
 ### Platform-specific
-- **Hashlink**
-  - You can clone a class that makes use of `@:hlNative` via [`HLMacro`](../blob/main/insanity/backend/macro/HLMacro.hx), to fix and make it properly usable in Hscript.
-    - This fix is only applied in the `Math` class by default.
-  - An internal limitation where attempting to call methods with 9 arguments or more threw a **"Too many arguments"** error has now been circumvented (also via [`HLMacro`](../blob/main/insanity/backend/macro/HLMacro.hx)).
-    - This also extended to classes with constructors with 9 arguments or more, making them impossible to instantiate; this too should be fixed!
-    - This fix is automatically applied to every class when targetting HashLink; if you encounter any compiling errors, please open an issue!
+- **HashLink**
+  - You can clone classes using `@:hlNative` via [`Patcher`](../blob/main/insanity/macro/Patcher.hx), to fix and make them properly accessible in Hscript (also see the [More flexibility](More-flexibility) page)!
+    - Only the `Math` class is patched by default.
+  - A limit where calling methods, or instantiating classes with constructors of 9 arguments or more, threw a **"Too many arguments"** error is now circumvented.
+    - This fix is also automatically applied to every class via [`Patcher`](../blob/main/insanity/macro/Patcher.hx), when targetting HashLink. If you encounter any compiling errors, please open an issue!
 
 ## What's... old
 
 A small list of features that haven't been carried over from the original Hscript library, or have been removed...
 
-- The `hscriptPos` define has been removed in this fork as I don't think it has many benefits for it's scope... line positions are tracked always instead.
+- The `hscriptPos` compilation define has been removed... line positions are always tracked in this fork.
 - This fork doesn't support Hscript's [`Live`](https://github.com/HaxeFoundation/hscript/blob/master/hscript/Live.hx) class feature, however you can still use [scripted classes](Defining-scripted-types) (which should be more or less similar in concept).
-- Hscript's [`Colorizer`](https://github.com/HaxeFoundation/hscript/blob/master/hscript/Colorizer.hx) doesn't exist in this library, however I'm considering on implementing it in this fork eventually!
+- Hscript's [`Colorizer`](https://github.com/HaxeFoundation/hscript/blob/master/hscript/Colorizer.hx) doesn't exist in this library. It may be implemented eventually!
 - `Checker` is currently broken in this fork (sorry...). This will be fixed eventually!
